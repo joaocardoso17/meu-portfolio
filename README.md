@@ -2,7 +2,7 @@
 
 # J.O.A.O. — Portfólio de João Cardoso
 
-Portfólio pessoal para apresentar minha trajetória em desenvolvimento, projetos e formas de contato — agora organizado em páginas, com tema persistido entre visitas.
+Portfólio pessoal para apresentar minha trajetória em desenvolvimento, projetos e formas de contato.
 
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -11,84 +11,114 @@ Portfólio pessoal para apresentar minha trajetória em desenvolvimento, projeto
 
 </div>
 
-## Visão geral
+## Sobre o projeto
 
-Uma experiência visual inspirada em interfaces de jogos e sistemas futuristas. A página inicial apresenta o perfil completo; as páginas **Sobre**, **Projetos** e **Contato** oferecem rotas próprias para cada área. O seletor de tema alterna entre claro e escuro e salva a escolha no `localStorage`.
+Uma experiência responsiva inspirada em interfaces de jogos e sistemas futuristas. A aplicação é organizada em páginas com navegação compartilhada, tema claro/escuro e informações sobre meu perfil e projetos.
 
-## Pré-visualizações
+### Páginas
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `/` | Apresentação, habilidades, certificações e projetos em destaque |
+| `/sobre` | Perfil e trajetória |
+| `/projetos` | Projetos com links para demonstrações e código-fonte |
+| `/contato` | Formas de contato e redes profissionais |
+
+### Funcionalidades
+
+- Navegação entre páginas com React Router.
+- Cabeçalho e rodapé compartilhados entre as rotas.
+- Alternância entre tema claro e escuro, com preferência salva no `localStorage`.
+- Componentes reutilizáveis de botão e card.
+- Serviço `fetchJson<T>` disponível para requisições HTTP com tratamento de erros.
+- Layout responsivo, atalho de acessibilidade para o conteúdo e suporte a movimento reduzido.
+
+## Capturas de tela
 
 ### Desktop
 
-![Captura de tela do portfólio em desktop](./docs/screenshots/desktop.png)
+![Portfólio exibido em uma tela desktop](./docs/screenshots/desktop.png)
 
 ### Mobile
 
-![Captura de tela do portfólio em mobile](./docs/screenshots/mobile.png)
-
-## Funcionalidades
-
-- Navegação entre Início, Sobre, Projetos e Contato com React Router.
-- Layout compartilhado com cabeçalho, rodapé e conteúdo da rota.
-- Tema claro/escuro aplicado ao app e persistido no navegador.
-- Página inicial com perfil, habilidades, certificações e projetos.
-- Páginas dedicadas com links para código-fonte e demonstrações.
-- Componente de serviço `fetchJson<T>` pronto para requisições HTTP.
-- Layout responsivo, link para saltar ao conteúdo e suporte a movimento reduzido.
+![Portfólio exibido em uma tela mobile](./docs/screenshots/mobile.png)
 
 ## Tecnologias
 
-- React 19 e TypeScript
-- Vite 8
-- React Router
-- Tailwind CSS 4
-- CSS responsivo e Context API
+- **React 19** e **TypeScript**
+- **Vite 8** para desenvolvimento e build
+- **React Router** para navegação
+- **Tailwind CSS 4** e CSS para estilos responsivos
+- **Context API** para o gerenciamento global do tema
 
-## Estrutura
+## Organização do código
 
 ```text
 src/
-├── assets/       # Imagens e prévias dos projetos
-├── components/   # Layout, Button e Card reutilizáveis
+├── assets/       # Imagens do perfil e prévias dos projetos
+├── components/   # Layout e componentes reutilizáveis
 ├── contexts/     # Estado global do tema
 ├── hooks/        # Hooks de acesso ao contexto
-├── pages/        # Início, Sobre, Projetos e Contato
+├── pages/        # Páginas Início, Sobre, Projetos e Contato
 ├── services/     # Funções de acesso a dados
 ├── App.tsx       # Rotas da aplicação
 └── main.tsx      # Ponto de entrada
+docs/
+└── screenshots/  # Capturas desktop e mobile usadas neste README
 ```
 
 ## Executar localmente
 
-Requisitos: Node.js 22 ou superior e Corepack habilitado.
+### Requisitos
 
-As imagens do projeto são armazenadas com Git LFS. Depois de clonar, instale e baixe os arquivos LFS antes de iniciar:
+- Node.js **22.12 ou superior**
+- Corepack
+- Git e Git LFS
+
+### Instalação
 
 ```bash
+git clone https://github.com/joaocardoso17/meu-portfolio.git
+cd meu-portfolio
+
 git lfs install
 git lfs pull
-```
 
-Em seguida, instale as dependências e inicie o servidor:
-
-```bash
 corepack pnpm install
 corepack pnpm dev
 ```
 
-Abra o endereço mostrado pelo Vite (por padrão, `http://localhost:8443`). Para validar a versão de produção:
+Abra o endereço informado pelo Vite — por padrão, [http://localhost:8443](http://localhost:8443).
+
+### Scripts disponíveis
+
+| Comando | Descrição |
+| --- | --- |
+| `corepack pnpm dev` | Inicia o servidor de desenvolvimento |
+| `corepack pnpm build` | Gera a versão de produção em `dist/` |
+| `corepack pnpm preview` | Serve localmente a versão gerada |
+| `corepack pnpm format` | Formata os arquivos com Oxfmt |
+
+Para conferir a build de produção:
 
 ```bash
 corepack pnpm build
 corepack pnpm preview
 ```
 
-## Projetos publicados
+## Projetos e demonstrações
 
-- [Conhecebol — demonstração](https://conhecebol.vercel.app/) · [código-fonte](https://github.com/joaocardoso17/imersao-alura)
-- [Devlinks — demonstração](https://joaocardoso17.github.io/DevLinks/) · [código-fonte](https://github.com/joaocardoso17/DevLinks)
+| Projeto | Demonstração | Código-fonte |
+| --- | --- | --- |
+| **Conhecebol** | [Abrir demonstração](https://conhecebol.vercel.app/) | [GitHub](https://github.com/joaocardoso17/imersao-alura) |
+| **Devlinks** | [Abrir demonstração](https://joaocardoso17.github.io/DevLinks/) | [GitHub](https://github.com/joaocardoso17/DevLinks) |
 
-> O deploy deste portfólio ainda não está publicado. O endereço planejado no GitHub Pages é `https://joaocardoso17.github.io/meu-portfolio/`; a publicação precisa ser habilitada no repositório.
+> **Deploy deste portfólio:** ainda não publicado. Os links acima levam às demonstrações dos projetos apresentados no portfólio.
 
 ## Autor
 
-**João Cardoso** · [GitHub](https://github.com/joaocardoso17) · [LinkedIn](https://www.linkedin.com/in/joaocardoso-dev) · [E-mail](mailto:joaocardev@gmail.com)
+**João Cardoso**
+
+- [GitHub](https://github.com/joaocardoso17)
+- [LinkedIn](https://www.linkedin.com/in/joaocardoso-dev)
+- [E-mail](mailto:joaocardev@gmail.com)
