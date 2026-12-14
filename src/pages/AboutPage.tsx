@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import Card from "../components/Card";
 import Button from "../components/Button";
-import joaoProfile from "../assets/joao-cardoso-profile.png";
+import joaoProfile from "../assets/joao-cardoso-profile.webp";
 
 function AboutPage() {
   const navigate = useNavigate();
@@ -17,7 +17,14 @@ function AboutPage() {
       </div>
       <div className="about-page-grid">
         <Card className="about-profile">
-          <img src={joaoProfile} alt="João Cardoso" />
+          <img
+            src={joaoProfile}
+            alt="João Cardoso"
+            width="720"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
           <div>
             <p className="eyebrow">DEV #0017</p>
             <h2>João Cardoso</h2>

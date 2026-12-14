@@ -56,7 +56,7 @@ function Layout() {
       <footer className="site-footer">
         <span>J.O.A.O. © {new Date().getFullYear()}</span>
         <span>PROJETADO & DESENVOLVIDO POR JOÃO CARDOSO</span>
-        <a href="https://github.com/joaocardoso17" target="_blank" rel="noreferrer">
+        <a href="https://github.com/joaocardoso17" target="_blank" rel="noopener noreferrer">
           GITHUB ↗
         </a>
       </footer>

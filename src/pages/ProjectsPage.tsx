@@ -1,6 +1,6 @@
 import Card from "../components/Card";
-import conhecebolPreview from "../assets/conhecebol-preview.png";
-import devlinksPreview from "../assets/devlinks-preview.png";
+import conhecebolPreview from "../assets/conhecebol-preview.webp";
+import devlinksPreview from "../assets/devlinks-preview.webp";
 
 const projects = [
   {
@@ -38,7 +38,14 @@ function ProjectsPage() {
       <div className="route-project-grid">
         {projects.map((project, index) => (
           <Card className="route-project-card" key={project.title}>
-            <img src={project.image} alt={project.alt} />
+            <img
+              src={project.image}
+              alt={project.alt}
+              width="960"
+              height="540"
+              loading="lazy"
+              decoding="async"
+            />
             <div className="route-project-copy">
               <p className="eyebrow">MISSÃO CONCLUÍDA / 0{index + 1}</p>
               <h2>{project.title}</h2>

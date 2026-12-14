@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import conhecebolPreview from "../assets/conhecebol-preview.png";
-import devlinksPreview from "../assets/devlinks-preview.png";
-import joaoProfile from "../assets/joao-cardoso-profile.png";
+import conhecebolPreview from "../assets/conhecebol-preview.webp";
+import devlinksPreview from "../assets/devlinks-preview.webp";
+import joaoProfile from "../assets/joao-cardoso-profile.webp";
 
 type IconName =
   | "play"
@@ -39,11 +39,18 @@ const skillNodes = [
 ];
 
 const certifications = [
-  ["01", "Building Agentic AI Systems"],
-  ["02", "Computer Vision in Microsoft Azure"],
-  ["03", "Building AI Agents — Fundamentals to Advanced"],
-  ["04", "Figma"],
-  ["05", "HTML5 e CSS3", "40h"],
+  {
+    id: "01",
+    name: "Design de Experiência e Prototipação",
+    platform: "Coursera",
+    href: "https://www.coursera.org/account/accomplishments/badge/ULpx3h0WSiK6cd4dFooiYg",
+  },
+  {
+    id: "02",
+    name: "Machine Learning Dev",
+    platform: "Brasil Open Badge",
+    href: "https://www.brasilopenbadge.com.br/pages/badge/ce6b23908e212c332d5cbf671c8bddbf/in",
+  },
 ];
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
@@ -155,6 +162,7 @@ function HomePage() {
   const unlocked = useRef(new Set<number>([0]));
   const startTimer = useRef<number | null>(null);
   const toastTimer = useRef<number | null>(null);
+  const bootRef = useRef<HTMLDivElement | null>(null);
 
   const start = () => {
     setLoading(true);
@@ -172,6 +180,43 @@ function HomePage() {
       if (toastTimer.current) window.clearTimeout(toastTimer.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (started) return;
+    const boot = bootRef.current;
+    if (!boot) return;
+    const focusable = () =>
+      Array.from(
+        boot.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+    const firstFocusable = focusable()[0];
+    firstFocusable?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (startTimer.current) window.clearTimeout(startTimer.current);
+        window.sessionStorage.setItem("joao-portfolio-started", "true");
+        setLoading(false);
+        setStarted(true);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const elements = focusable();
+      if (elements.length === 0) return;
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    boot.addEventListener("keydown", onKeyDown);
+    return () => boot.removeEventListener("keydown", onKeyDown);
+  }, [started]);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -242,7 +287,14 @@ function HomePage() {
 
   const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   const bootOverlay = !started ? (
-    <div className="boot-screen" role="dialog" aria-modal="true" aria-labelledby="boot-title">
+    <div
+      ref={bootRef}
+      className="boot-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="boot-title"
+      aria-describedby="boot-description"
+    >
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="boot-grid" aria-hidden="true" />
       <section className="boot-panel">
@@ -255,7 +307,9 @@ function HomePage() {
         <h1 id="boot-title">
           Inicializando <span>J.O.A.O.</span>
         </h1>
-        <p className="boot-copy">Interface de evolução do dev João Cardoso</p>
+        <p className="boot-copy" id="boot-description">
+          Interface de evolução do dev João Cardoso
+        </p>
         <div
           className={`loader ${loading ? "is-loading" : ""}`}
           role="progressbar"
@@ -553,19 +607,26 @@ function HomePage() {
                 <small>{certifications.length} DESBLOQUEADAS</small>
               </div>
               <div className="medals">
-                {certifications.map(([id, name, hours]) => (
-                  <div className="medal" key={id}>
+                {certifications.map(({ id, name, platform, href }) => (
+                  <a
+                    className="medal"
+                    key={id}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Abrir certificado ${name} em ${platform}`}
+                  >
                     <div className="medal-icon">
-                      <Icon name={id === "05" ? "code" : "spark"} size={18} />
+                      <Icon name="spark" size={18} />
                       <span>{id}</span>
                     </div>
                     <p>
                       <small>CERTIFICAÇÃO</small>
                       <strong>{name}</strong>
-                      {hours && <em>{hours}</em>}
+                      <em>{platform}</em>
                     </p>
-                    <Icon name="check" size={16} />
-                  </div>
+                    <Icon name="external" size={16} />
+                  </a>
                 ))}
               </div>
             </article>

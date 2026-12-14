@@ -1,23 +1,27 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import AboutPage from "./pages/AboutPage";
-import ContactPage from "./pages/ContactPage";
-import HomePage from "./pages/HomePage";
-import ProjectsPage from "./pages/ProjectsPage";
 import { ThemeProvider } from "./contexts/ThemeContext";
+
+const HomePage = lazy(() => import("./pages/HomePage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 
 function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<HomePage />} />
-            <Route path="sobre" element={<AboutPage />} />
-            <Route path="projetos" element={<ProjectsPage />} />
-            <Route path="contato" element={<ContactPage />} />
-          </Route>
-        </Routes>
+        <Suspense fallback={<div className="route-loading" aria-live="polite">CARREGANDO</div>}>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<HomePage />} />
+              <Route path="sobre" element={<AboutPage />} />
+              <Route path="projetos" element={<ProjectsPage />} />
+              <Route path="contato" element={<ContactPage />} />
+            </Route>
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </ThemeProvider>
   );
