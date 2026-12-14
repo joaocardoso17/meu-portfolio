@@ -113,7 +113,8 @@ corepack pnpm preview
 | **Conhecebol** | [Abrir demonstração](https://conhecebol.vercel.app/) | [GitHub](https://github.com/joaocardoso17/imersao-alura) |
 | **Devlinks** | [Abrir demonstração](https://joaocardoso17.github.io/DevLinks/) | [GitHub](https://github.com/joaocardoso17/DevLinks) |
 
-> **Deploy deste portfólio:** [Visitar site](https://portfolio-joao-cardoso.vercel.app/)
+> ## Deploy deste portfólio:
+> [Visitar site](https://portfolio-joao-cardoso.vercel.app/)
 
 ## Autor
 
