@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import Card from "../components/Card";
 import Button from "../components/Button";
-import joaoProfile from "../assets/joao-cardoso-profile.webp";
+const joaoProfile = "/images/joao-cardoso-profile.webp";
 
 function AboutPage() {
   const navigate = useNavigate();

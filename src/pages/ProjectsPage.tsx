@@ -1,6 +1,6 @@
 import Card from "../components/Card";
-import conhecebolPreview from "../assets/conhecebol-preview.webp";
-import devlinksPreview from "../assets/devlinks-preview.webp";
+const conhecebolPreview = "/images/conhecebol-preview.webp";
+const devlinksPreview = "/images/devlinks-preview.webp";
 
 const projects = [
   {

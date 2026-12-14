@@ -147,3 +147,4 @@
 
 # Keep application images in Git so deployment providers receive the actual files.
 /src/assets/*.png     -filter -diff -merge -text
+*.webp                -filter -diff -merge -text

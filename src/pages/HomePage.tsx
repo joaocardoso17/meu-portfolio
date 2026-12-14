@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import conhecebolPreview from "../assets/conhecebol-preview.webp";
-import devlinksPreview from "../assets/devlinks-preview.webp";
-import joaoProfile from "../assets/joao-cardoso-profile.webp";
+const conhecebolPreview = "/images/conhecebol-preview.webp";
+const devlinksPreview = "/images/devlinks-preview.webp";
+const joaoProfile = "/images/joao-cardoso-profile.webp";
 
 type IconName =
   | "play"
